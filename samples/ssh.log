@@ -1,0 +1,7 @@
+Dec 24 10:00:01 server sshd[1]: Failed password for root from 203.0.113.5 port 22 ssh2
+Dec 24 10:00:02 server sshd[1]: Failed password for root from 203.0.113.5 port 22 ssh2
+Dec 24 10:00:03 server sshd[1]: Failed password for root from 203.0.113.5 port 22 ssh2
+Dec 24 10:00:04 server sshd[1]: Failed password for root from 203.0.113.5 port 22 ssh2
+Dec 24 10:00:05 server sshd[1]: Failed password for root from 203.0.113.5 port 22 ssh2
+Dec 24 10:00:06 server sshd[1]: Failed password for root from 203.0.113.5 port 22 ssh2
+Dec 24 10:00:30 server sshd[1]: Accepted password for root from 203.0.113.5 port 22 ssh2

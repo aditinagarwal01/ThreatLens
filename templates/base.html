@@ -1,0 +1,6 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>ThreatLens</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head><body>
+<header><strong>ThreatLens</strong>{% if session.uid %}
+<form method="post" action="{{ url_for('logout') }}"><input type="hidden" name="csrf" value="{{ session.csrf }}"><button>Log out</button></form>{% endif %}</header>
+<main>{% for m in get_flashed_messages() %}<p class="note">{{ m }}</p>{% endfor %}{% block body %}{% endblock %}</main></body></html>

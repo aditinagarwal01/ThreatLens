@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% block body %}
+<h1>Open alerts</h1>
+<div class="counts">{% for name, n in counts.items() %}<div class="{{ name }}"><b>{{ n }}</b> {{ name }}</div>{% endfor %}</div>
+<form method="post" action="{{ url_for('upload') }}" enctype="multipart/form-data" class="bar">
+<input type="hidden" name="csrf" value="{{ session.csrf }}"><input type="file" name="log" accept=".log,.txt" required>
+<button>Analyse log</button> <a href="{{ url_for('export') }}">Export CSV</a></form>
+{% if alerts %}<div class="scroll"><table><tr><th>Severity<th>Detection<th>Source IP<th>MITRE<th>Evidence<th>Status</tr>
+{% for a in alerts %}<tr class="{{ a.status }}"><td><span class="tag {{ a.severity }}">{{ a.severity }}</span><td>{{ a.rule }}<td>{{ a.ip }}<td>{{ a.mitre }}<td><code>{{ a.evidence }}</code>
+<td><form method="post" action="{{ url_for('toggle', alert_id=a.id) }}"><input type="hidden" name="csrf" value="{{ session.csrf }}"><button>{{ "Resolve" if a.status == "Open" else "Reopen" }}</button></form></tr>{% endfor %}</table></div>
+{% else %}<p>No alerts yet. Upload a file from the samples folder to try it.</p>{% endif %}{% endblock %}
