@@ -20,7 +20,7 @@ Open http://127.0.0.1:5000, create an account and upload a file from `samples/`.
 ## Test
     python -m unittest
 
-    ## Dashboard
+## Dashboard
 ![Dashboard](screenshot.png)
 
 ## Limitations
